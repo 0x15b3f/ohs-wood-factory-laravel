@@ -1,0 +1,14 @@
+دليل مسارات مشروع السلامة والصحة المهنية – مصنع الأخشاب
+==================================================
+نقطة البداية: index.html
+
+العامل: index → worker-register-portal → worker-login-portal → worker-home → worker-incident-form → worker-records-guidelines.
+مسؤول السلامة: index → login → safety-admin-dashboard → safety-home → incident-register → incident-report → risk-assessment → safety-operations → field-safety-dashboard.
+الإدارة: من بوابة البداية/قائمة التنقل → admin-dashboard-overview → admin-dashboard-alerts → users-permissions.
+
+في جميع الصفحات يوجد زر «التنقل بين صفحات المشروع» أسفل اليسار يتيح فتح الصفحات التابعة لكل دور، مع تمييز الصفحة الحالية.
+الدخول والتسجيل محاكاة Frontend فقط؛ لا توجد حسابات حقيقية أو حفظ دائم قبل Backend/Database.
+كل بيانات البلاغات والمخاطر بيانات توضيحية وليست سجلات حقيقية.
+
+
+مراجعة التحقق: التسجيل يعتمد على البريد الإلكتروني ورقم هاتف مصري من 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015. تم حذف حقل الرقم الوظيفي من بوابة العامل.
