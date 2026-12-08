@@ -34,6 +34,11 @@ $pages = [
     'users-permissions',
 ];
 
+/*
+ * الصفحات مفتوحة بدون حماية دور بقرار من صاحب المشروع (نسخة ديمو).
+ * تسجيل الدخول حقيقي، لكن الوصول للصفحات لا يتطلب جلسة ولا يتحقق من الدور.
+ * لإضافة الحماية لاحقاً: Route::middleware(['auth'])->group(...) أو middleware للدور.
+ */
 foreach ($pages as $page) {
     Route::get('/'.$page, fn () => view('pages.'.$page))->name($page);
 }
