@@ -62,6 +62,14 @@ class User extends Authenticatable
         return self::ROLE_LABELS[$this->role] ?? $this->role;
     }
 
+    /**
+     * السطر الثاني في رأس الصفحات: المسمى الوظيفي، وإن لم يوجد فاسم الدور.
+     */
+    public function getDisplayTitleAttribute(): string
+    {
+        return $this->job_title ?: $this->role_label;
+    }
+
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);

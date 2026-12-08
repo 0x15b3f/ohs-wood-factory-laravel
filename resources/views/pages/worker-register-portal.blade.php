@@ -104,9 +104,7 @@
           type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span
             class="absolute top-1 left-1 w-2 h-2 rounded-full bg-error"></span></button>
         <div class="flex items-center gap-space-sm pl-space-xs">
-          <div class="flex flex-col text-left"><span class="font-label-lg text-label-lg text-on-surface text-right">عبد
-              الله الرشيدي</span><span class="font-label-sm text-label-sm text-on-surface-variant text-right">مشغل خط
-              الإنتاج</span></div>
+          <div class="flex flex-col text-left"><span class="font-label-lg text-label-lg text-on-surface text-right">{{ auth()->user()?->full_name ?? 'عبد الله الرشيدي' }}</span><span class="font-label-sm text-label-sm text-on-surface-variant text-right">{{ auth()->user()?->display_title ?? 'مشغل خط الإنتاج' }}</span></div>
           <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span
               class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
         </div>
