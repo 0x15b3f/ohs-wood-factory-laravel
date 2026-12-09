@@ -95,3 +95,26 @@ php artisan db:seed
 - `public/assets/js/*.js` — ملفات JavaScript الأصلية بعد تحويل روابط `.html` إلى مسارات Laravel.
 - `app/Models`, `database/migrations`, `database/seeders` — قاعدة بياناتك.
 - `docs/` — ملفاتك التوثيقية الأصلية وملف SQL والمعاينات.
+
+## قاعدة البيانات داخل الريبو
+
+- `database/ohs_wood_factory_db.sql` — نسخة كاملة من قاعدة البيانات بعد `migrate --seed` (كل الجداول + بيانات التجربة)، متاخدة بـ mysqldump من MySQL 8.
+- `database/seeded-database.sqlite` — نفس البيانات كملف SQLite جاهز (المشروع بيشتغل عليه كذلك).
+- `database/sql/ohs_wood_factory_mysql8.sql` — الملف الأصلي اليدوي بتاعك، سايبه زي ما هو.
+
+### استيراد على MySQL
+
+```bash
+mysql -u root -p -e "CREATE DATABASE ohs_wood_factory_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p ohs_wood_factory_db < database/ohs_wood_factory_db.sql
+```
+
+بعدها في `.env`: `DB_CONNECTION=mysql` و `DB_DATABASE=ohs_wood_factory_db`.
+
+### تشغيل فوري على SQLite
+
+```bash
+cp database/seeded-database.sqlite database/database.sqlite
+```
+
+وفي `.env`: `DB_CONNECTION=sqlite` و `DB_DATABASE` مساره المطلق.
