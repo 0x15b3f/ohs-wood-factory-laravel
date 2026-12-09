@@ -27,6 +27,9 @@
 @if ($errors->any())
 <div class="w-full rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm px-space-md py-space-sm text-right leading-relaxed" role="alert">{{ $errors->first() }}</div>
 @endif
+@if (session('status'))
+<div class="w-full rounded-lg bg-tertiary-fixed text-on-tertiary-container font-body-sm text-body-sm px-space-md py-space-sm text-right leading-relaxed mt-space-sm" role="status">{{ session('status') }}</div>
+@endif
 
 <!-- Field 1: Phone Number -->
 <div class="flex flex-col gap-1.5 text-right">
@@ -50,6 +53,9 @@
 <span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">visibility</span>
 </button>
 </div>
+</div>
+<div class="flex items-center justify-end">
+<a class="font-label-lg text-label-lg text-secondary hover:text-primary transition-colors underline underline-offset-4 decoration-secondary/30 hover:decoration-primary" href="{{ route('password.request') }}">نسيت كلمة المرور؟</a>
 </div>
 <!-- Submit Button -->
 <button class="w-full h-11 mt-space-sm bg-primary-container hover:bg-secondary text-on-primary font-title-md text-title-md rounded-lg shadow-sm transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer" type="submit">

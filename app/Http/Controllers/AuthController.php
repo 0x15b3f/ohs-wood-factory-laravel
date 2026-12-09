@@ -4,10 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use App\Models\User;
+use App\Notifications\ResetPasswordLink;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -164,6 +169,143 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('index');
+    }
+
+    /** مدة صلاحية رابط إعادة التعيين بالدقائق. */
+    private const RESET_TOKEN_TTL = 60;
+
+    public function showForgotPassword(): View|RedirectResponse
+    {
+        if (Auth::check()) {
+            return redirect()->route($this->dashboardRoute(Auth::user()));
+        }
+
+        return view('pages.forgot-password');
+    }
+
+    public function sendResetLink(Request $request): RedirectResponse
+    {
+        $email = mb_strtolower(trim((string) $request->input('email')));
+
+        $validator = Validator::make(
+            ['email' => $email],
+            ['email' => 'required|string|email|max:190'],
+            [],
+            ['email' => 'البريد الإلكتروني']
+        );
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        $throttleKey = 'password-reset|'.$email.'|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 3)) {
+            return back()->withErrors([
+                'email' => 'عدد المحاولات كبير. جرّب تاني بعد '.ceil(RateLimiter::availableIn($throttleKey) / 60).' دقيقة.',
+            ])->withInput();
+        }
+
+        RateLimiter::hit($throttleKey, 900);
+
+        // نفس الرد في كل الحالات حتى لا نكشف إذا كان البريد مسجّل عندنا أم لا.
+        $generic = 'لو البريد ده مسجّل عندنا، بعتنالك رابط لإعادة تعيين كلمة المرور. الرابط صالح '
+            .self::RESET_TOKEN_TTL.' دقيقة ويشتغل مرة واحدة.';
+
+        $user = User::query()->where('email', $email)->first();
+
+        if (! $user || $user->status !== 'active') {
+            return back()->with('status', $generic);
+        }
+
+        $token = Str::random(64);
+
+        DB::table('password_reset_tokens')->updateOrInsert(
+            ['email' => $user->email],
+            ['token' => hash('sha256', $token), 'created_at' => now()]
+        );
+
+        $user->notify(new ResetPasswordLink($token, $user->email, self::RESET_TOKEN_TTL));
+
+        $redirect = back()->with('status', $generic);
+
+        // في التطوير المحلي فقط، ولو البريد بيتسجل في اللوج (مفيش SMTP)، نعرض الرابط على الشاشة.
+        if (app()->environment('local') && in_array(config('mail.default'), ['log', 'array'], true)) {
+            $redirect = $redirect->with('dev_reset_url', route('password.reset', [
+                'token' => $token,
+                'email' => $user->email,
+            ]));
+        }
+
+        return $redirect;
+    }
+
+    public function showResetForm(Request $request, string $token): View|RedirectResponse
+    {
+        if (Auth::check()) {
+            return redirect()->route($this->dashboardRoute(Auth::user()));
+        }
+
+        return view('pages.reset-password', [
+            'token' => $token,
+            'email' => mb_strtolower(trim((string) $request->query('email'))),
+        ]);
+    }
+
+    public function resetPassword(Request $request): RedirectResponse
+    {
+        $token = (string) $request->input('token');
+        $email = mb_strtolower(trim((string) $request->input('email')));
+        $password = (string) $request->input('password');
+
+        $validator = Validator::make([
+            'token' => $token,
+            'email' => $email,
+            'password' => $password,
+            'password_confirmation' => (string) $request->input('password_confirmation'),
+        ], [
+            'token' => 'required|string',
+            'email' => 'required|string|email|max:190',
+            'password' => ['required', 'string', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
+        ], [], [
+            'token' => 'الرابط',
+            'email' => 'البريد الإلكتروني',
+            'password' => 'كلمة المرور',
+        ]);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput($request->only('email', 'token'));
+        }
+
+        $invalid = 'الرابط غير صالح أو انتهت صلاحيته. اطلب رابط جديد من صفحة استعادة كلمة المرور.';
+
+        $row = DB::table('password_reset_tokens')->where('email', $email)->first();
+
+        if (! $row || ! hash_equals((string) $row->token, hash('sha256', $token))) {
+            return back()->withErrors(['token' => $invalid])->withInput($request->only('email', 'token'));
+        }
+
+        if (Carbon::parse($row->created_at)->addMinutes(self::RESET_TOKEN_TTL)->isPast()) {
+            DB::table('password_reset_tokens')->where('email', $email)->delete();
+
+            return back()->withErrors(['token' => $invalid])->withInput($request->only('email', 'token'));
+        }
+
+        $user = User::query()->where('email', $email)->first();
+
+        if (! $user || $user->status !== 'active') {
+            return back()->withErrors(['token' => $invalid])->withInput($request->only('email', 'token'));
+        }
+
+        $user->forceFill([
+            'password_hash' => Hash::make($password),
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        // الرابط بيتحرق بعد أول استخدام ناجح.
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
+
+        return redirect()->route('login')->with('status', 'تم تغيير كلمة المرور. تقدر تسجّل الدخول بكلمة المرور الجديدة.');
     }
 
     private function dashboardRoute(?User $user): string

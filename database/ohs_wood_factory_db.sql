@@ -158,7 +158,7 @@ CREATE TABLE `departments` (
 
 LOCK TABLES `departments` WRITE;
 /*!40000 ALTER TABLE `departments` DISABLE KEYS */;
-INSERT INTO `departments` VALUES (1,'الإنتاج والنجارة',NULL,'2026-12-09 01:21:20'),(2,'التقطيع والنشر',NULL,'2026-12-09 01:21:20'),(3,'الصنفرة والتشطيب',NULL,'2026-12-09 01:21:20'),(4,'التخزين والمخازن',NULL,'2026-12-09 01:21:20'),(5,'الصيانة',NULL,'2026-12-09 01:21:20'),(6,'الإدارة',NULL,'2026-12-09 01:21:20'),(7,'السلامة والصحة المهنية',NULL,'2026-12-09 01:21:20');
+INSERT INTO `departments` VALUES (1,'الإنتاج والنجارة',NULL,'2026-12-09 01:24:41'),(2,'التقطيع والنشر',NULL,'2026-12-09 01:24:41'),(3,'الصنفرة والتشطيب',NULL,'2026-12-09 01:24:41'),(4,'التخزين والمخازن',NULL,'2026-12-09 01:24:41'),(5,'الصيانة',NULL,'2026-12-09 01:24:41'),(6,'الإدارة',NULL,'2026-12-09 01:24:41'),(7,'السلامة والصحة المهنية',NULL,'2026-12-09 01:24:41');
 /*!40000 ALTER TABLE `departments` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -195,7 +195,7 @@ CREATE TABLE `emergency_contacts` (
 
 LOCK TABLES `emergency_contacts` WRITE;
 /*!40000 ALTER TABLE `emergency_contacts` DISABLE KEYS */;
-INSERT INTO `emergency_contacts` VALUES (1,'الإسعاف','إسعاف','123',1,1,NULL,NULL,'2026-12-08 23:21:20','2026-12-08 23:21:20'),(2,'الحماية المدنية','حريق','180',1,2,NULL,NULL,'2026-12-08 23:21:20','2026-12-08 23:21:20'),(3,'الشرطة','شرطة','122',1,3,NULL,NULL,'2026-12-08 23:21:20','2026-12-08 23:21:20');
+INSERT INTO `emergency_contacts` VALUES (1,'الإسعاف','إسعاف','123',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(2,'الحماية المدنية','حريق','180',1,2,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(3,'الشرطة','شرطة','122',1,3,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41');
 /*!40000 ALTER TABLE `emergency_contacts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -455,7 +455,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -464,7 +464,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_12_08_000001_create_departments_table',1),(5,'2026_12_08_000002_create_ohs_users_table',1),(6,'2026_12_08_000003_create_incidents_table',1),(7,'2026_12_08_000004_create_incident_status_history_table',1),(8,'2026_12_08_000005_create_incident_attachments_table',1),(9,'2026_12_08_000006_create_incident_action_logs_table',1),(10,'2026_12_08_000007_create_emergency_contacts_table',1),(11,'2026_12_08_000008_create_safety_procedures_table',1),(12,'2026_12_08_000009_create_risk_assessments_table',1),(13,'2026_12_08_000010_create_corrective_actions_table',1),(14,'2026_12_08_000011_create_safety_inspections_table',1),(15,'2026_12_08_000012_create_notifications_table',1),(16,'2026_12_08_000013_create_audit_logs_table',1),(17,'2026_12_08_000014_create_role_permissions_table',1),(18,'2026_12_08_000015_add_check_constraints',1);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_12_08_000001_create_departments_table',1),(5,'2026_12_08_000002_create_ohs_users_table',1),(6,'2026_12_08_000003_create_incidents_table',1),(7,'2026_12_08_000004_create_incident_status_history_table',1),(8,'2026_12_08_000005_create_incident_attachments_table',1),(9,'2026_12_08_000006_create_incident_action_logs_table',1),(10,'2026_12_08_000007_create_emergency_contacts_table',1),(11,'2026_12_08_000008_create_safety_procedures_table',1),(12,'2026_12_08_000009_create_risk_assessments_table',1),(13,'2026_12_08_000010_create_corrective_actions_table',1),(14,'2026_12_08_000011_create_safety_inspections_table',1),(15,'2026_12_08_000012_create_notifications_table',1),(16,'2026_12_08_000013_create_audit_logs_table',1),(17,'2026_12_08_000014_create_role_permissions_table',1),(18,'2026_12_08_000015_add_check_constraints',1),(19,'2026_12_09_000001_add_remember_token_to_users_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -664,7 +664,7 @@ CREATE TABLE `safety_procedures` (
 
 LOCK TABLES `safety_procedures` WRITE;
 /*!40000 ALTER TABLE `safety_procedures` DISABLE KEYS */;
-INSERT INTO `safety_procedures` VALUES (1,'WOOD-DUST','غبار ونشارة الخشب','التعامل مع غبار ونشارة الخشب','إيقاف مصدر الانبعاث إن أمكن بأمان؛ عزل المنطقة؛ فحص نظام شفط الغبار؛ منع مصادر الاشتعال؛ استخدام معدات الوقاية المناسبة؛ توثيق السبب والإجراء.',1,1,NULL,NULL,'2026-12-08 23:21:21','2026-12-08 23:21:21'),(2,'FIRE-SMOKE','حريق أو دخان','الاستجابة للحريق أو الدخان','إطلاق الإنذار؛ إيقاف المعدات والطاقة إذا كان ذلك آمنًا؛ إخلاء العاملين إلى نقطة التجمع؛ الاتصال بالطوارئ؛ لا يتعامل مع الحريق إلا شخص مدرب وبمعدات مناسبة.',1,1,NULL,NULL,'2026-12-08 23:21:21','2026-12-08 23:21:21'),(3,'INJURY','إصابة عامل','التعامل مع إصابة عامل','تأمين موقع الحادث وإيقاف المعدة؛ طلب الإسعاف عند الحاجة؛ تقديم الإسعافات بواسطة شخص مؤهل؛ عدم تحريك المصاب عند الاشتباه بإصابة خطيرة؛ توثيق الواقعة.',1,1,NULL,NULL,'2026-12-08 23:21:21','2026-12-08 23:21:21'),(4,'MACHINE','تعطل آلة أو معدة','التعامل مع تعطل المعدات','إيقاف المعدة؛ عزل مصادر الطاقة وتطبيق القفل ووضع بطاقة التحذير بواسطة المختص؛ منع إعادة التشغيل؛ إبلاغ الصيانة ومسؤول السلامة.',1,1,NULL,NULL,'2026-12-08 23:21:21','2026-12-08 23:21:21'),(5,'CHEMICAL','تسرب دهانات أو مواد لاصقة','التعامل مع التسرب الكيميائي','عزل المكان وتهويته؛ إبعاد مصادر الاشتعال؛ الرجوع إلى صحيفة بيانات سلامة المادة؛ استخدام معدات الوقاية؛ احتواء التسرب بواسطة فريق مدرب.',1,1,NULL,NULL,'2026-12-08 23:21:21','2026-12-08 23:21:21'),(6,'UNSAFE','خطر وشيك أو سلوك غير آمن','التعامل مع الخطر الوشيك','إيقاف العمل عند وجود خطر مباشر؛ تحذير العاملين؛ تأمين المنطقة؛ إزالة السبب بواسطة المختص؛ إعادة تقييم المخاطر قبل استئناف العمل.',1,1,NULL,NULL,'2026-12-08 23:21:21','2026-12-08 23:21:21');
+INSERT INTO `safety_procedures` VALUES (1,'WOOD-DUST','غبار ونشارة الخشب','التعامل مع غبار ونشارة الخشب','إيقاف مصدر الانبعاث إن أمكن بأمان؛ عزل المنطقة؛ فحص نظام شفط الغبار؛ منع مصادر الاشتعال؛ استخدام معدات الوقاية المناسبة؛ توثيق السبب والإجراء.',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(2,'FIRE-SMOKE','حريق أو دخان','الاستجابة للحريق أو الدخان','إطلاق الإنذار؛ إيقاف المعدات والطاقة إذا كان ذلك آمنًا؛ إخلاء العاملين إلى نقطة التجمع؛ الاتصال بالطوارئ؛ لا يتعامل مع الحريق إلا شخص مدرب وبمعدات مناسبة.',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(3,'INJURY','إصابة عامل','التعامل مع إصابة عامل','تأمين موقع الحادث وإيقاف المعدة؛ طلب الإسعاف عند الحاجة؛ تقديم الإسعافات بواسطة شخص مؤهل؛ عدم تحريك المصاب عند الاشتباه بإصابة خطيرة؛ توثيق الواقعة.',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(4,'MACHINE','تعطل آلة أو معدة','التعامل مع تعطل المعدات','إيقاف المعدة؛ عزل مصادر الطاقة وتطبيق القفل ووضع بطاقة التحذير بواسطة المختص؛ منع إعادة التشغيل؛ إبلاغ الصيانة ومسؤول السلامة.',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(5,'CHEMICAL','تسرب دهانات أو مواد لاصقة','التعامل مع التسرب الكيميائي','عزل المكان وتهويته؛ إبعاد مصادر الاشتعال؛ الرجوع إلى صحيفة بيانات سلامة المادة؛ استخدام معدات الوقاية؛ احتواء التسرب بواسطة فريق مدرب.',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41'),(6,'UNSAFE','خطر وشيك أو سلوك غير آمن','التعامل مع الخطر الوشيك','إيقاف العمل عند وجود خطر مباشر؛ تحذير العاملين؛ تأمين المنطقة؛ إزالة السبب بواسطة المختص؛ إعادة تقييم المخاطر قبل استئناف العمل.',1,1,NULL,NULL,'2026-12-08 23:24:41','2026-12-08 23:24:41');
 /*!40000 ALTER TABLE `safety_procedures` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -716,6 +716,7 @@ CREATE TABLE `users` (
   `status` enum('active','inactive','suspended') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT NULL,
+  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
   KEY `users_department_id_foreign` (`department_id`),
@@ -730,7 +731,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'م. أحمد حسن','safety@woodfactory.local','01000000001','$2y$12$2XADKX4soRV182pt9yvSo.dQycJjSLdE2hA76JnbYN/Q9KvKLHqoa',7,'مسؤول السلامة والصحة المهنية','safety_officer','active','2026-12-08 23:21:21','2026-12-08 23:21:21'),(2,'صالح محمد عبد الرحمن','worker@woodfactory.local','01000000002','$2y$12$4PNKrklXVyNFOPDm9MCqzePgoZgNbIqClkcWIVIBaZhXIx2TNvd9m',1,'مشغل آلات ومعدات ثقيلة','worker','active','2026-12-08 23:21:21','2026-12-08 23:21:21'),(3,'خالد إبراهيم سعيد','supervisor@woodfactory.local','01000000003','$2y$12$m1QXV6Bm7trK4x3d4PwYT.hzHiu1/QAoG5GeMlrXUTrUiwRZfHLLC',2,'مشرف ميداني','supervisor','active','2026-12-08 23:21:21','2026-12-08 23:21:21'),(4,'إدارة المصنع','admin@woodfactory.local','01000000004','$2y$12$O94.GHmTB.Z8FVZPhmKGdej3mghx/3R5t7FdRim9bUVUz8BHjDowW',6,'مدير النظام','admin','active','2026-12-08 23:21:21','2026-12-08 23:21:21');
+INSERT INTO `users` VALUES (1,'م. أحمد حسن','safety@woodfactory.local','01000000001','$2y$12$tWofU9deuq/nQqIcAuwwW.Jj/114.T0RsVEPz5UkWqUDIceRnfoTe',7,'مسؤول السلامة والصحة المهنية','safety_officer','active','2026-12-08 23:24:42','2026-12-08 23:24:42',NULL),(2,'صالح محمد عبد الرحمن','worker@woodfactory.local','01000000002','$2y$12$ZHtNetYf5YMqqcBf3jW1KO3SeoeVZiuUOg/5kRePme26yezqQZVPK',1,'مشغل آلات ومعدات ثقيلة','worker','active','2026-12-08 23:24:42','2026-12-08 23:24:42',NULL),(3,'خالد إبراهيم سعيد','supervisor@woodfactory.local','01000000003','$2y$12$QR.mJrdImZlaEAg/X2pr/uq.apKkHyR6AP65NIUmXO9yrGYWxCUK.',2,'مشرف ميداني','supervisor','active','2026-12-08 23:24:42','2026-12-08 23:24:42',NULL),(4,'إدارة المصنع','admin@woodfactory.local','01000000004','$2y$12$RfdFdb74qCO6d8TrXICUo.m1Hnfej/m5fL5tMBMVqquAcXdRfn4xS',6,'مدير النظام','admin','active','2026-12-08 23:24:42','2026-12-08 23:24:42',NULL);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -743,4 +744,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-09  3:21:21
+-- Dump completed on 2026-12-09  3:24:46
