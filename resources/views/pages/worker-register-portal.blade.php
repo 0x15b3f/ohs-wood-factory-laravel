@@ -390,46 +390,43 @@
         const b4 = document.getElementById('bar4');
         const matchNotice = document.getElementById('matchNotice');
 
+        // نفس قواعد السيرفر بالحرف: ٨ حروف على الأقل + حرف كبير + حرف صغير + رقم + رمز خاص
+        const PASSWORD_RULES = [
+          { test: v => v.length >= 8, label: '٨ حروف على الأقل' },
+          { test: v => /[A-Z]/.test(v), label: 'حرف كبير (A-Z)' },
+          { test: v => /[a-z]/.test(v), label: 'حرف صغير (a-z)' },
+          { test: v => /[0-9]/.test(v), label: 'رقم' },
+          { test: v => /[^A-Za-z0-9]/.test(v), label: 'رمز خاص مثل ! @ # $' },
+        ];
+
+        const paintBars = (count, colorClass) => {
+          [b1, b2, b3, b4].forEach((b, i) => {
+            b.className = 'h-full w-1/4 rounded-full transition-colors ' + (i < count ? colorClass : 'bg-surface-container-high');
+          });
+        };
+
         passInput.addEventListener('input', function () {
           const val = this.value;
-          let score = 0;
-          if (val.length >= 6) score++;
-          if (val.length >= 8 && /[A-Z0-9a-z]/.test(val)) score++;
-          if (/[0-9]/.test(val) && /[^A-Za-z0-9]/.test(val)) score++;
-          if (val.length >= 10 && score >= 2) score++;
-
-          // إعادة ضبط الألوان
-          [b1, b2, b3, b4].forEach(b => {
-            b.className = 'h-full w-1/4 rounded-full bg-surface-container-high transition-colors';
-          });
 
           if (val.length === 0) {
+            paintBars(0, 'bg-surface-container-high');
             strengthText.textContent = 'غير مكتملة';
             strengthText.className = 'font-label-sm text-label-sm font-semibold text-outline';
+            checkPasswordMatch();
             return;
           }
 
-          if (score <= 1) {
-            strengthText.textContent = 'ضعيفة جداً';
+          const missing = PASSWORD_RULES.filter(rule => !rule.test(val)).map(rule => rule.label);
+
+          if (missing.length > 0) {
+            // السيرفر هيرفض كلمة المرور دي، فنقول للمستخدم بالظبط الناقص إيه.
+            paintBars(1, 'bg-error');
+            strengthText.textContent = 'مرفوضة — ناقص: ' + missing.join('، ');
             strengthText.className = 'font-label-sm text-label-sm font-semibold text-error';
-            b1.className = 'h-full w-1/4 rounded-full bg-error transition-colors';
-          } else if (score === 2) {
-            strengthText.textContent = 'متوسطة';
-            strengthText.className = 'font-label-sm text-label-sm font-semibold text-secondary';
-            b1.className = 'h-full w-1/4 rounded-full bg-secondary transition-colors';
-            b2.className = 'h-full w-1/4 rounded-full bg-secondary transition-colors';
-          } else if (score === 3) {
-            strengthText.textContent = 'جيدة ومقبولة';
-            strengthText.className = 'font-label-sm text-label-sm font-semibold text-secondary';
-            b1.className = 'h-full w-1/4 rounded-full bg-secondary transition-colors';
-            b2.className = 'h-full w-1/4 rounded-full bg-secondary transition-colors';
-            b3.className = 'h-full w-1/4 rounded-full bg-secondary transition-colors';
           } else {
-            strengthText.textContent = 'قوية وآمنة';
+            paintBars(4, 'bg-tertiary-container');
+            strengthText.textContent = 'مطابقة لمتطلبات كلمة المرور';
             strengthText.className = 'font-label-sm text-label-sm font-semibold text-tertiary-container';
-            [b1, b2, b3, b4].forEach(b => {
-              b.className = 'h-full w-1/4 rounded-full bg-tertiary-container transition-colors';
-            });
           }
 
           checkPasswordMatch();
