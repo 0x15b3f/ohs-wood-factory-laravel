@@ -31,7 +31,7 @@
 <form class="w-full flex flex-col gap-space-md" method="POST" action="{{ route('register.store') }}">
 @csrf
 @if ($errors->any())
-<div class="w-full rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm px-space-md py-space-sm text-right leading-relaxed" role="alert">{{ $errors->first() }}</div>
+<div class="w-full rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm px-space-md py-space-sm text-right leading-relaxed" role="alert">@foreach ($errors->all() as $message)<div>{{ $message }}</div>@endforeach</div>
 @endif
 
 <!-- Field 1: Full Name -->
