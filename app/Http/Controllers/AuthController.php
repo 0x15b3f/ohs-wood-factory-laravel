@@ -64,6 +64,14 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $identifier = trim((string) ($request->input('email') ?: $request->input('phone')));
+
+        // نفس تنظيف البيانات المستخدم في التسجيل: البريد بحروف صغيرة، ورقم الهاتف بلا مسافات أو شرطات.
+        if (! str_contains($identifier, '@')) {
+            $identifier = preg_replace('/[\s-]/', '', $identifier);
+        } else {
+            $identifier = mb_strtolower($identifier);
+        }
+
         $password = (string) $request->input('password');
 
         $validator = Validator::make(
@@ -313,3 +321,4 @@ class AuthController extends Controller
         return self::DASHBOARD_ROUTES[$user->role ?? 'worker'] ?? 'index';
     }
 }
+
